@@ -177,10 +177,6 @@ export default function Home() {
           { value: "Escala", label: "Edição e postagem rápida" },
           { value: "100%", label: "Método testado na prática" },
         ],
-        photos: [
-          { src: "/images/ian-1.jpg", alt: "Ian Vitor de Oliveira Santos", caption: "Ian Vitor • Web Designer & Dev" },
-          { src: "/images/ian-2.jpg", alt: "Ian Vitor — Automação e Código", caption: "Código, Automação & Escala" },
-        ],
         ctaLabel: "Visitar ianvitorwebdesigner.com.br",
         ctaHref: "https://ianvitorwebdesigner.com.br",
       }}
