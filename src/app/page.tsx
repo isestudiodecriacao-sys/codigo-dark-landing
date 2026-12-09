@@ -3,7 +3,7 @@
 import AstroAssociationTemplate from "@/components/ui/astro-association-template";
 
 // Quando criar o link de checkout (Kiwify, Hotmart, Cakto, etc.), cole aqui:
-const CHECKOUT_URL = "";
+const CHECKOUT_URL = "https://pay.cakto.com.br/psgmmr8_1438280";
 
 export default function Home() {
   const handleCheckout = () => {
@@ -207,14 +207,17 @@ export default function Home() {
       ]}
       join={{
         tag: "GARANTA SEU ACESSO",
-        title: "Gere seu cartão e garanta o Código Dark.",
+        title: "Garanta o Código Dark por R$ 9,90.",
         body:
-          "O link oficial de pagamento está sendo finalizado — preencha seu nome e e-mail abaixo para gerar seu Cartão de Membro Fundador e entrar na lista de envio imediato do PDF (R$ 9,90).",
+          "Preencha seu nome e e-mail abaixo para gerar seu Cartão de Membro Fundador e seguir para o pagamento seguro na Cakto (acesso imediato ao PDF após a confirmação).",
         namePlaceholder: "Seu nome completo",
         emailPlaceholder: "seu@email.com",
-        button: "Gerar cartão e reservar vaga",
+        button: "Ir para pagamento (R$ 9,90)",
         success:
-          "Tudo certo, {name}! Seu cartão de membro foi gerado e sua reserva para o Código Dark está confirmada.",
+          "Cartão gerado, {name}! Redirecionando você para o checkout seguro na Cakto...",
+      }}
+      onJoin={() => {
+        window.open(CHECKOUT_URL, "_blank", "noopener,noreferrer");
       }}
       footer={{
         bandTitle: "CÓDIGO\nDARK",
