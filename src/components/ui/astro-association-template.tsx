@@ -683,7 +683,6 @@ const AA_CSS = `
 
 /* nights */
 .aa-nights{display:grid;gap:clamp(18px,3cqi,28px);margin-top:clamp(24px,4cqi,44px)}
-@container (min-width:900px){.aa-nights{grid-template-columns:minmax(300px,.8fr) 1.4fr;align-items:start}}
 .aa-sky{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:24px 22px 22px;border-radius:26px;background:var(--aa-card);border:1.5px solid var(--aa-line);overflow:hidden}
 .aa-sky-moon{position:relative;width:min(220px,62cqi);height:auto}
 .aa-sky-moon .aa-orbit-spin{animation-duration:40s}
@@ -1964,63 +1963,6 @@ export default function AstroAssociationTemplate({
               <Asterisk size={30} />
             </div>
             <div className="aa-nights">
-              <div className="aa-sky">
-                <div className="aa-sky-row">
-                  <span className="aa-label">Radar 2027</span>
-                  <button type="button" className="aa-today" data-on={dayOffset !== 0} onClick={() => setDayOffset(0)} disabled={dayOffset === 0}>
-                    {dayOffset === 0 ? "Hoje" : "Voltar a hoje"}
-                  </button>
-                </div>
-                <Moon fraction={moon.fraction} colors={colors} uid={uid} spin={!reduced} />
-                <div style={{ textAlign: "center" }}>
-                  <h3 aria-live="polite">{moon.name}</h3>
-                  <span className="aa-mono" style={{ color: "var(--aa-muted)" }}>
-                    {WEEKDAYS[skyDay.getDay()]} {String(skyDay.getDate()).padStart(2, "0")} {MONTHS[skyDay.getMonth()]} {skyDay.getFullYear()}
-                  </span>
-                </div>
-                <div className="aa-sky-row" style={{ justifyContent: "center", gap: 14 }}>
-                  <button type="button" className="aa-step" aria-label="Previous night" onClick={() => setDayOffset((d) => d - 1)}>
-                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M10 3L5 8l5 5" />
-                    </svg>
-                  </button>
-                  <input
-                    type="range"
-                    min={-15}
-                    max={30}
-                    value={dayOffset}
-                    onChange={(e) => setDayOffset(+e.target.value)}
-                    aria-label="Scrub nights"
-                    style={{ accentColor: "var(--aa-blue)", width: "min(160px,40cqi)" }}
-                  />
-                  <button type="button" className="aa-step" aria-label="Next night" onClick={() => setDayOffset((d) => d + 1)}>
-                    <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M6 3l5 5-5 5" />
-                    </svg>
-                  </button>
-                </div>
-                <div className="aa-sky-facts">
-                  <div>
-                    <b>{Math.round(moon.illumination * 100)}%</b>
-                    <span className="aa-mono" style={{ color: "var(--aa-muted)" }}>
-                      Luz
-                    </span>
-                  </div>
-                  <div>
-                    <b>{moon.waxing ? Math.round(moon.daysToFull) : Math.round(moon.daysToNew)}d</b>
-                    <span className="aa-mono" style={{ color: "var(--aa-muted)" }}>
-                      {moon.waxing ? "P/ cheia" : "P/ nova"}
-                    </span>
-                  </div>
-                  <div>
-                    <b>{moonlight}</b>
-                    <span className="aa-mono" style={{ color: "var(--aa-muted)" }}>
-                      Céu
-                    </span>
-                  </div>
-                </div>
-              </div>
-
               <div>
                 <div className="aa-filters" role="group" aria-label="Filter nights">
                   {kinds.map((k) => (
