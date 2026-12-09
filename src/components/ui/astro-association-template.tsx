@@ -105,6 +105,7 @@ export type AstroAbout = {
   role: string
   body: string
   highlights: { value: string; label: string }[]
+  photos?: { src: string; alt: string; caption?: string }[]
   ctaLabel: string
   ctaHref: string
 }
@@ -759,6 +760,21 @@ const AA_CSS = `
 .aa-member-shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 46%,transparent 60%);background-size:250% 100%;background-position:var(--sx,100%) 0;mix-blend-mode:soft-light;pointer-events:none;transition:background-position .5s}
 .aa-printed{animation:aa-print .9s cubic-bezier(.2,.8,.2,1)}
 
+/* about carousels */
+.aa-carousels{display:grid;grid-template-columns:1fr;gap:clamp(14px,2.5cqi,24px);margin-top:clamp(22px,3.5cqi,36px)}
+@container (min-width:640px){.aa-carousels{grid-template-columns:1fr 1fr}}
+.aa-carousel{position:relative;aspect-ratio:4/5;width:100%;border-radius:18px;overflow:hidden;border:1.5px solid var(--aa-line-strong);background:var(--aa-card)}
+.aa-carousel-track{display:flex;width:100%;height:100%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.aa-carousel-slide{flex:0 0 100%;width:100%;height:100%;position:relative}
+.aa-carousel-slide img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
+.aa-carousel-ui{position:absolute;inset-x:0;bottom:0;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(180deg,transparent 0%,rgba(6,8,33,.82) 100%);color:#ffffff}
+.aa-carousel-dots{display:flex;align-items:center;gap:6px}
+.aa-carousel-dot{width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.38);transition:width .25s,background-color .25s}
+.aa-carousel-dot[data-active="true"]{width:20px;background:var(--aa-blue)}
+.aa-carousel-btns{display:flex;align-items:center;gap:6px}
+.aa-carousel-btn{width:30px;height:30px;border-radius:999px;display:grid;place-items:center;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);color:#ffffff;border:1px solid rgba(255,255,255,.22);transition:background-color .2s}
+.aa-carousel-btn:hover{background:var(--aa-blue)}
+
 /* footer */
 .aa-foot-band{position:relative;height:clamp(120px,16cqi,200px);color:#ffffff;overflow:hidden;margin-top:clamp(40px,7cqi,90px)}
 .aa-foot-band .aa-title{position:absolute;left:clamp(16px,3cqi,40px);top:50%;transform:translateY(-58%);font-size:clamp(18px,3.8cqi,48px);z-index:1;pointer-events:none}
@@ -980,6 +996,51 @@ function Scope() {
     <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
       <path d="M2 11l9-6 1.5 2.5-9 6zM11 5l2-1.5 1.5 2.5-2 1.5M6 12l-1.5 3M7.5 11l1.5 3.5" />
     </svg>
+  )
+}
+
+function AboutCarousel({ photos, initialIndex = 0 }: { photos: { src: string; alt: string; caption?: string }[]; initialIndex?: number }) {
+  const [idx, setIdx] = React.useState(initialIndex % photos.length)
+  const prev = () => setIdx((i) => (i - 1 + photos.length) % photos.length)
+  const next = () => setIdx((i) => (i + 1) % photos.length)
+  return (
+    <div className="aa-carousel">
+      <div className="aa-carousel-track" style={{ transform: `translate3d(-${idx * 100}%, 0, 0)` }}>
+        {photos.map((p, i) => (
+          <div className="aa-carousel-slide" key={p.src + i}>
+            <img src={p.src} alt={p.alt} loading="lazy" />
+          </div>
+        ))}
+      </div>
+      <div className="aa-carousel-ui">
+        <div className="aa-carousel-dots">
+          {photos.map((_, i) => (
+            <button
+              key={i}
+              type="button"
+              className="aa-carousel-dot"
+              data-active={idx === i}
+              onClick={() => setIdx(i)}
+              aria-label={`Ver foto ${i + 1}`}
+            />
+          ))}
+        </div>
+        {photos.length > 1 && (
+          <div className="aa-carousel-btns">
+            <button type="button" className="aa-carousel-btn" onClick={prev} aria-label="Foto anterior">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M10 3L5 8l5 5" />
+              </svg>
+            </button>
+            <button type="button" className="aa-carousel-btn" onClick={next} aria-label="Próxima foto">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 3l5 5-5 5" />
+              </svg>
+            </button>
+          </div>
+        )}
+      </div>
+    </div>
   )
 }
 
@@ -2074,6 +2135,12 @@ export default function AstroAssociationTemplate({
                   ))}
                 </dl>
               </div>
+              {about.photos && about.photos.length > 0 && (
+                <div className="aa-carousels">
+                  <AboutCarousel photos={about.photos} initialIndex={0} />
+                  <AboutCarousel photos={about.photos} initialIndex={about.photos.length > 1 ? 1 : 0} />
+                </div>
+              )}
             </div>
           </section>
         )}
