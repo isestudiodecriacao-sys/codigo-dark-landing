@@ -535,14 +535,14 @@ const AA_CSS = `
 /* nav */
 .aa-nav{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--aa-paper) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--aa-line);transition:background-color .45s,border-color .45s}
 .aa-nav .aa-in{display:flex;align-items:center;gap:14px;height:62px}
-.aa-brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--aa-display);font-weight:800;font-size:17px;letter-spacing:-.01em;white-space:nowrap}
-.aa-issue{display:none;padding:3px 7px;border:1.5px solid currentColor;border-radius:999px;font-family:var(--aa-display);font-weight:800;font-size:11px;color:var(--aa-blue)}
+.aa-brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--aa-display);font-weight:800;font-size:16px;letter-spacing:-.01em;white-space:nowrap;flex-shrink:0}
+.aa-issue{display:none;padding:3px 9px;border:1.5px solid currentColor;border-radius:999px;font-family:var(--aa-display);font-weight:800;font-size:11px;color:var(--aa-blue);white-space:nowrap;flex-shrink:0}
 .aa-links{display:none;align-items:center;gap:2px;margin:0 auto}
-.aa-link{position:relative;padding:8px 12px;font-family:var(--aa-display);font-weight:700;font-size:13px;letter-spacing:.02em;text-transform:uppercase;color:var(--aa-soft);transition:color .2s}
+.aa-link{position:relative;padding:8px 10px;font-family:var(--aa-display);font-weight:700;font-size:12.5px;letter-spacing:.02em;text-transform:uppercase;color:var(--aa-soft);transition:color .2s;white-space:nowrap}
 .aa-link::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--aa-blue);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .aa-link:hover,.aa-link[aria-current="true"]{color:var(--aa-blue)}
 .aa-link[aria-current="true"]::after,.aa-link:hover::after{transform:scaleX(1)}
-.aa-nav-end{display:flex;align-items:center;gap:8px;margin-left:auto}
+.aa-nav-end{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
 .aa-swatches{display:none;align-items:center;gap:5px;padding:4px;border:1px solid var(--aa-line);border-radius:999px}
 .aa-sw{position:relative;width:18px;height:18px;border-radius:999px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
 .aa-sw:hover{transform:scale(1.15)}

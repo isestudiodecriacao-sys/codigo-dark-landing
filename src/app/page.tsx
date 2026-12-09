@@ -26,47 +26,47 @@ export default function Home() {
       nav={[
         { label: "Método", target: "mission" },
         { label: "Módulos", target: "projects" },
-        { label: "Roteiro 2027", target: "nights" },
+        { label: "Roteiro", target: "nights" },
         { label: "Sobre Ian", target: "about" },
-        { label: "Garantir R$ 9,90", target: "join" },
+        { label: "Acesso", target: "join" },
       ]}
-      navCta="Garantir por R$ 9,90"
+      navCta="R$ 9,90"
       onNavCta={handleCheckout}
       hero={{
         wordmark: "DARK",
-        issue: "EDIÇÃO PRÉ-LANÇAMENTO • HYPECLIPS 01/01/2027",
+        issue: "ED. 01",
         title: "PÁGINAS DE\nCORTES VIRAIS",
         blurb:
-          "O manual prático de R$ 9,90 para sair do zero aos primeiros milhares de seguidores no Instagram, TikTok, YouTube Shorts e Facebook sem aparecer — usando constância matemática, edição em massa e a base que antecede a HypeClips.",
-        credit: "Por Ian Vitor de Oliveira Santos • Criador da HypeClips",
+          "O manual prático de R$ 9,90 para construir, escalar e monetizar páginas sem aparecer no Instagram, TikTok, YouTube Shorts e Facebook — usando edição rápida, constância estratégica e produção em massa.",
+        credit: "Por Ian Vitor de Oliveira Santos • Web Designer & Dev",
         primaryCta: "Quero o PDF por R$ 9,90",
-        secondaryCta: "Ver cronograma 2027",
+        secondaryCta: "Ver o que tem dentro",
         hint: "Clique nas partículas · ",
       }}
       mission={{
         bandTitle: "CONSTÂNCIA\nVIRA ESCALA",
-        kicker: "A CURVA REAL DE CRESCIMENTO",
+        kicker: "O MÉTODO POR TRÁS DAS PÁGINAS",
         meta: [
-          "0 → 1K EM 5–7 DIAS",
-          "1K → 2K EM 2–3 DIAS",
+          "SEM PRECISAR APARECER",
+          "EDIÇÃO RÁPIDA EM LOTE",
           "4 PLATAFORMAS INTEGRADAS",
         ],
-        title: "Cada nicho tem seu ritmo. A constância é o que destrava o algoritmo.",
+        title: "Cada nicho tem seu ritmo. O que muda o jogo é a execução.",
         body:
-          "Desenvolvendo ferramentas para acelerar edição e automatizar postagens massivas, acompanhei perfis reais saindo do zero. Quando você publica com consistência usando vídeos de terceiros de forma estratégica — promovendo influenciadores, YouTubers e artistas — a curva deixa de ser lenta e vira bola de neve. Tudo validado com dados de mercado (DataReportal, HubSpot, Wyzowl, Buffer e Sprout Social).",
+          "Desenvolvendo ferramentas para acelerar a edição e automatizar postagens de vídeo em escala, acompanhei dezenas de perfis reais saindo do zero. Dentro do manual, você descobre a curva exata de crescimento, o ritmo ideal de publicação e como transformar vídeos de terceiros em audiência própria e monetizável.",
         stats: [
-          { value: "5–7d", label: "Média de 0 a 1.000 seguidores" },
-          { value: "2–3d", label: "Média de 1.000 a 2.000 seguidores" },
-          { value: "R$ 9,90", label: "Manual completo em PDF (17 págs)" },
+          { value: "4", label: "Plataformas (IG, TikTok, Shorts e FB)" },
+          { value: "17", label: "Páginas diretas ao ponto em PDF" },
+          { value: "100%", label: "Sem precisar mostrar o rosto" },
         ],
       }}
       projectsCopy={{
         title: "DO ZERO\nÀ ESCALA",
-        issue: "2026/27",
+        issue: "2027",
         ribbonText:
-          "CÓDIGO DARK · INSTAGRAM · TIKTOK · YOUTUBE SHORTS · FACEBOOK · HYPECLIPS 01/01/2027 ·",
+          "CÓDIGO DARK · INSTAGRAM · TIKTOK · YOUTUBE SHORTS · FACEBOOK · CORTES VIRAIS ·",
         body:
-          "Um guia direto ao ponto, sem enrolação, estruturado para você montar sua linha de produção de cortes hoje e estar pronto para a automação total em janeiro.",
+          "Um guia completo, direto ao ponto e validado com dados de mercado para você montar sua operação de cortes ainda hoje.",
         heading: "O que você domina dentro do manual",
       }}
       projects={[
@@ -74,89 +74,89 @@ export default function Home() {
           code: "MOD 01",
           title: "Mercado Dark & Dados Reais",
           summary:
-            "Por que vídeos curtos lideram o ROI digital e como páginas sem rosto transformam cortes de terceiros em audiência própria.",
+            "Por que vídeos curtos lideram o retorno digital e como páginas sem rosto transformam cortes de terceiros em audiência própria.",
           detail:
-            "Com base em DataReportal (150M+ de usuários sociais no Brasil), HubSpot (formato #1 de ROI) e Wyzowl (>60% usando IA para escalar vídeo), você entende o valor mútuo de divulgar influenciadores, YouTubers e cantores enquanto constrói um ativo monetizável.",
+            "Entenda o cenário atual nas 4 redes com dados de mercado e descubra como divulgar influenciadores, YouTubers e artistas enquanto constrói um ativo monetizável.",
           status: "open",
           progress: 1,
-          goal: "Capítulos 1 & 2 • Validado com fontes",
+          goal: "Capítulos 1 & 2 • Fundamentos validados",
           cta: "Garantir acesso",
         },
         {
           code: "MOD 02",
           title: "Raio-X das 4 Plataformas",
           summary:
-            "Regras atualizadas de monetização para TikTok Creator Rewards, YouTube Shorts (alerta Fev/2027), Instagram e Facebook CMP.",
+            "Regras atualizadas de monetização para TikTok Creator Rewards, YouTube Shorts, Instagram e Facebook.",
           detail:
-            "Aprenda os requisitos exatos: vídeos >60s no TikTok Creator Rewards, a nova régua de 20M de views no YouTube Shorts a partir de 01/02/2027, e a política de originalidade da Meta contra vídeos com marca d'água.",
+            "Veja os requisitos exatos de elegibilidade de cada rede, o que qualifica uma visualização e como evitar bloqueios por conteúdo duplicado ou marca d'água.",
           status: "open",
           progress: 1,
-          goal: "Capítulo 3 • Comparativo completo",
+          goal: "Capítulo 3 • Regras atualizadas",
           cta: "Garantir acesso",
         },
         {
           code: "MOD 03",
           title: "Engenharia & Edição em Lote",
           summary:
-            "Ganchos nos 3 primeiros segundos, zona segura de legendas e fluxo de linha de montagem para editar 15–30 cortes de uma vez.",
+            "Ganchos nos primeiros segundos, zona segura de legendas e linha de montagem para editar dezenas de cortes de uma vez.",
           detail:
-            "Saia do artesanal lento. Veja como minerar picos de retenção, aplicar templates modulares e distribuir o mesmo corte limpo nas 4 redes multiplicando por 4x a chance de viralizar.",
+            "Saia do processo artesanal lento. Aprenda a minerar trechos fortes, usar templates modulares e distribuir o mesmo corte limpo nas 4 redes.",
           status: "open",
           progress: 1,
-          goal: "Capítulos 4, 5 & 6 • Escala massiva",
+          goal: "Capítulos 4, 5 & 6 • Produção rápida",
           cta: "Garantir acesso",
         },
         {
           code: "MOD 04",
-          title: "Lucro Além das Views + HypeClips",
+          title: "Lucro Além das Views + Bônus",
           summary:
-            "5 formas de monetizar já nos primeiros 1.000 seguidores e preparação para o pré-lançamento da HypeClips em 01/01/2027.",
+            "5 formas de monetizar páginas pequenas desde o início e acesso prioritário às novidades que estou desenvolvendo.",
           detail:
-            "Descubra como lucrar com produtos de ticket baixo (como este modelo), afiliados, divulgação para artistas/podcasts, gestão B2B e como garantir prioridade na HypeClips para gerar cortes virais automáticos.",
+            "Descubra como lucrar com produtos de ticket baixo, afiliados, divulgação para criadores e gestão de cortes — além de ficar na lista discreta de acesso antecipado da HypeClips.",
           status: "ongoing",
           progress: 0.92,
-          goal: "Pré-lançamento HypeClips: 01/01/2027",
-          cta: "Entrar na lista VIP",
+          goal: "Capítulos 7, 8 & 9 • Execução",
+          cta: "Quero o manual",
         },
       ]}
       onContribute={() => handleCheckout()}
-      nightsTag="ROTEIRO DE EXECUÇÃO & PRÉ-LANÇAMENTO"
-      nightsTitle="Sua jornada até a HypeClips."
+      nightsTag="ROTEIRO DE 30 DIAS"
+      nightsTitle="Do primeiro corte à escala."
       nights={[
         {
           date: "2026-12-10",
           time: "Semana 1",
-          title: "Fundação & Primeiros 1.000 Seguidores",
+          title: "Fundação, Nicho & Calibração do Perfil",
           place: "IG, TikTok, Shorts & FB",
           kind: "Execução",
-          target: "Meta: 0 → 1K em 5–7 dias",
+          target: "Configuração + primeiros cortes",
           going: 142,
         },
         {
           date: "2026-12-17",
           time: "Semana 2",
-          title: "Aceleração de Retenção & Bio Lucrativa",
-          place: "Análise de Ganchos",
+          title: "Análise de Retenção & Bio Estratégica",
+          place: "Otimização de Ganchos",
           kind: "Execução",
-          target: "Meta: 1K → 2K em 2–3 dias",
+          target: "Ajuste fino de alcance",
           going: 118,
         },
         {
           date: "2026-12-24",
           time: "Semana 3–4",
-          title: "Linha de Montagem em Lote (15–30 cortes)",
+          title: "Linha de Montagem em Lote",
           place: "Produção Massiva",
           kind: "Escala",
-          target: "60 publicações/semana",
+          target: "Distribuição multiplataforma",
           going: 96,
         },
         {
           date: "2027-01-01",
-          time: "00:00",
-          title: "Pré-Lançamento Oficial: HypeClips",
-          place: "Cortes Automáticos & Virais",
-          kind: "HypeClips",
-          target: "Acesso antecipado para leitores",
+          time: "Bônus",
+          title: "Acesso Antecipado — Ferramenta de Cortes",
+          place: "HypeClips (Pré-lançamento)",
+          kind: "Bônus",
+          target: "Exclusivo para alunos",
           seats: 500,
           going: 384,
         },
@@ -168,14 +168,14 @@ export default function Home() {
           "WEB DESIGNER & DEV",
           "IANVITORWEBDESIGNER.COM.BR",
         ],
-        role: "Desenvolvedor • Web Designer • Criador da HypeClips",
+        role: "Desenvolvedor • Web Designer • Criador do Código Dark",
         title: "Ian Vitor de Oliveira Santos",
         body:
-          "Sou Web Designer e desenvolvedor focado em criar ferramentas práticas que resolvem gargalos reais de produção digital. Minha experiência principal com páginas dark nasceu construindo automações para acelerar a edição e viabilizar postagens de vídeo em massa — testando perfis do zero no campo de batalha até transformar esse aprendizado na HypeClips.",
+          "Sou Web Designer e desenvolvedor focado em criar ferramentas práticas que resolvem gargalos reais de produção digital. Minha experiência com páginas dark nasceu construindo soluções para acelerar a edição e viabilizar postagens de vídeo em massa — testando perfis reais até transformar todo esse aprendizado neste manual e no projeto HypeClips.",
         highlights: [
-          { value: "HypeClips", label: "Pré-lançamento 01/01/2027" },
           { value: "4 Redes", label: "IG, TikTok, Shorts & FB" },
-          { value: "100%", label: "Foco em velocidade e escala" },
+          { value: "Escala", label: "Edição e postagem rápida" },
+          { value: "100%", label: "Método testado na prática" },
         ],
         ctaLabel: "Visitar ianvitorwebdesigner.com.br",
         ctaHref: "https://ianvitorwebdesigner.com.br",
@@ -189,18 +189,18 @@ export default function Home() {
           featured: true,
           perks: [
             "PDF completo + Plano de Ação 30 Dias",
-            "Regras 2026/2027 das 4 plataformas",
+            "Regras atualizadas das 4 plataformas",
             "Checklist de ganchos e produção em lote",
           ],
         },
         {
-          name: "Lista VIP HypeClips 2027",
+          name: "Bônus Lista Antecipada",
           price: "Incluso",
-          period: "01/01/2027",
-          blurb: "Prioridade de acesso no pré-lançamento da ferramenta de cortes.",
+          period: "para alunos",
+          blurb: "Convite discreto em primeira mão para testar a ferramenta HypeClips.",
           perks: [
-            "Aviso em primeira mão no dia 01/01/2027",
-            "Condição especial de pré-lançamento",
+            "Aviso antecipado no lançamento",
+            "Condição especial para quem tem o guia",
             "Cartão digital de membro fundador",
           ],
         },
@@ -209,15 +209,15 @@ export default function Home() {
         tag: "GARANTA SEU ACESSO",
         title: "Gere seu cartão e garanta o Código Dark.",
         body:
-          "O link oficial de pagamento está sendo finalizado — preencha seu nome e e-mail abaixo para gerar seu Cartão de Membro Fundador e entrar na lista de aviso imediato do PDF (R$ 9,90) e do pré-lançamento da HypeClips.",
+          "O link oficial de pagamento está sendo finalizado — preencha seu nome e e-mail abaixo para gerar seu Cartão de Membro Fundador e entrar na lista de envio imediato do PDF (R$ 9,90).",
         namePlaceholder: "Seu nome completo",
         emailPlaceholder: "seu@email.com",
         button: "Gerar cartão e reservar vaga",
         success:
-          "Tudo certo, {name}! Seu cartão de membro foi gerado e sua reserva para o Código Dark + HypeClips (01/01/2027) está confirmada.",
+          "Tudo certo, {name}! Seu cartão de membro foi gerado e sua reserva para o Código Dark está confirmada.",
       }}
       footer={{
-        bandTitle: "HYPECLIPS\n01 · 01 · 27",
+        bandTitle: "CÓDIGO\nDARK",
         tagline:
           "Código Dark — O Manual Prático das Páginas de Cortes Virais. Construído para quem quer resultado real sem aparecer.",
         credit:
@@ -226,7 +226,7 @@ export default function Home() {
           { label: "Site Oficial (Ian Vitor)", href: "https://ianvitorwebdesigner.com.br" },
           { label: "Método", href: "#mission" },
           { label: "Módulos", href: "#projects" },
-          { label: "Pré-lançamento 2027", href: "#nights" },
+          { label: "Roteiro", href: "#nights" },
         ],
       }}
     />
