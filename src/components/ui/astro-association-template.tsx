@@ -760,9 +760,8 @@ const AA_CSS = `
 .aa-member-shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 46%,transparent 60%);background-size:250% 100%;background-position:var(--sx,100%) 0;mix-blend-mode:soft-light;pointer-events:none;transition:background-position .5s}
 .aa-printed{animation:aa-print .9s cubic-bezier(.2,.8,.2,1)}
 
-/* about carousels */
-.aa-carousels{display:grid;grid-template-columns:1fr;gap:clamp(14px,2.5cqi,24px);margin-top:clamp(22px,3.5cqi,36px)}
-@container (min-width:640px){.aa-carousels{grid-template-columns:1fr 1fr}}
+/* about carousel */
+.aa-carousel-wrap{margin-top:clamp(22px,3.5cqi,36px);max-width:460px}
 .aa-carousel{position:relative;aspect-ratio:4/5;width:100%;border-radius:18px;overflow:hidden;border:1.5px solid var(--aa-line-strong);background:var(--aa-card)}
 .aa-carousel-track{display:flex;width:100%;height:100%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .aa-carousel-slide{flex:0 0 100%;width:100%;height:100%;position:relative}
@@ -999,8 +998,15 @@ function Scope() {
   )
 }
 
-function AboutCarousel({ photos, initialIndex = 0 }: { photos: { src: string; alt: string; caption?: string }[]; initialIndex?: number }) {
-  const [idx, setIdx] = React.useState(initialIndex % photos.length)
+function AboutCarousel({ photos, autoPlayMs = 3500 }: { photos: { src: string; alt: string; caption?: string }[]; autoPlayMs?: number }) {
+  const [idx, setIdx] = React.useState(0)
+  React.useEffect(() => {
+    if (photos.length <= 1) return
+    const timer = window.setInterval(() => {
+      setIdx((i) => (i + 1) % photos.length)
+    }, autoPlayMs)
+    return () => window.clearInterval(timer)
+  }, [photos.length, autoPlayMs])
   const prev = () => setIdx((i) => (i - 1 + photos.length) % photos.length)
   const next = () => setIdx((i) => (i + 1) % photos.length)
   return (
@@ -2136,9 +2142,8 @@ export default function AstroAssociationTemplate({
                 </dl>
               </div>
               {about.photos && about.photos.length > 0 && (
-                <div className="aa-carousels">
-                  <AboutCarousel photos={about.photos} initialIndex={0} />
-                  <AboutCarousel photos={about.photos} initialIndex={about.photos.length > 1 ? 1 : 0} />
+                <div className="aa-carousel-wrap">
+                  <AboutCarousel photos={about.photos} autoPlayMs={3500} />
                 </div>
               )}
             </div>
